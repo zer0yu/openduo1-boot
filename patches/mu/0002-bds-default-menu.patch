@@ -1,0 +1,38 @@
+diff --git a/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.c b/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.c
+index 74724eb..aafc3f5 100644
+--- a/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.c
++++ b/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.c
+@@ -28,6 +28,7 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
+ #include <Library/MsBootOptionsLib.h>
+ #include <Library/SdBootOptionsLib.h>
+ #include <Library/MsBootPolicyLib.h>
++#include <Library/UefiBootManagerLib.h>
+ #include <Library/SdBootPolicyLib.h>
+ #include <Library/BootGraphicsLib.h>
+ #include <Library/GraphicsConsoleHelperLib.h>
+@@ -923,6 +924,13 @@ DeviceBootManagerPriorityBoot (
+   AltDeviceBoot = MsBootPolicyLibIsAltBoot ();
+   MsBootPolicyLibClearBootRequests ();
+ 
++  /* ODM: default every boot into the boot-manager menu (the
++     round-1-verified path); the menu auto-boots Android after its
++     timeout. Explicit key requests (FrontPage/UFP/AltBoot) still win. */
++  if (!FrontPageBoot && !UFPBoot && !AltDeviceBoot) {
++    BootloaderMenuBoot = TRUE;
++  }
++
+   // There are six cases:
+   //   1. Nothing pressed.             return EFI_NOT_FOUND
+   //   2. FrontPageBoot                load FrontPage
+diff --git a/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf b/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf
+index 3ac93a8..cf21031 100644
+--- a/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf
++++ b/Platforms/AndromedaPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf
+@@ -42,6 +42,7 @@
+   MsPlatformDevicesLib
+   MsNetworkDependencyLib
+   MsBootOptionsLib
++  UefiBootManagerLib
+   ConsoleMsgLib
+   MsBootPolicyLib
+   MsBootManagerSettingsLib

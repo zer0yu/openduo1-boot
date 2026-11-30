@@ -1,0 +1,118 @@
+## @file
+#  OpenDuo1 Boot Manager - menu application for Surface Duo 1 (Epsilon)
+#
+#  Reuses QcomModulePkg BootLib (keys, partition I/O, BootLinux,
+#  ShutdownServices). Registered as the PcdBootloaderMenuFile target
+#  (Vol-Down+Power boot path). LibraryClasses/Guids/Protocols mirror
+#  LinuxLoader.inf because BootLib resolves those dependencies in the
+#  consuming application module.
+#
+#  SPDX-License-Identifier: BSD-2-Clause
+##
+
+[Defines]
+	INF_VERSION                    = 0x00010006
+	BASE_NAME                      = OpenDuo1BootManager
+	FILE_GUID                      = 6f4b1d2a-3c5e-4a91-b7d2-9e8f0a1b2c3d
+	MODULE_TYPE                    = UEFI_APPLICATION
+	VERSION_STRING                 = 0.1
+	ENTRY_POINT                    = OduBootManagerEntry
+
+[Sources]
+	OpenDuo1BootManager.c
+	../common/bootimg.c
+	../common/entries.c
+	../common/loadplan.c
+	../common/menu.c
+
+[BuildOptions]
+	*_*_*_CC_FLAGS = -DEDKII_BUILD
+
+[Packages]
+	ArmPkg/ArmPkg.dec
+	MdePkg/MdePkg.dec
+	EmbeddedPkg/EmbeddedPkg.dec
+	ArmPlatformPkg/ArmPlatformPkg.dec
+	MdeModulePkg/MdeModulePkg.dec
+	QcomModulePkg/QcomModulePkg.dec
+
+[LibraryClasses]
+	DxeServicesTableLib
+	UefiLib
+	UefiApplicationEntryPoint
+	CacheMaintenanceLib
+	Zlib
+	ArmLib
+	ArmSmcLib
+	BaseLib
+	BaseMemoryLib
+	DebugLib
+	DevicePathLib
+	HobLib
+	PerformanceLib
+	DebugPrintErrorLevelLib
+	FdtLib
+	LibUfdt
+	TimerLib
+	BootLib
+	StackCanary
+	FastbootLib
+	UbsanLib
+	MemoryAllocationLib
+	PrintLib
+
+[Guids]
+	gEfiFileInfoGuid
+	gArmMpCoreInfoGuid
+	gEfiSdRemovableGuid
+	gEfiFileSystemInfoGuid
+	gEfiPartitionTypeGuid
+	gEfiEventVirtualAddressChangeGuid
+	gEfiEmmcRpmbPartitionGuid
+	gEfiEmmcGppPartition1Guid
+	gEfiEmmcUserPartitionGuid
+	gEfiNandUserPartitionGuid
+	gEfiPlatPartitionTypeGuid
+	gQcomKeypadDeviceGuid
+	gEfiGlobalVariableGuid
+	gEfiLogFSPartitionGuid
+	gEfiBootImgPartitionGuid
+	gEfiRecoveryImgPartitionGuid
+	gEfiUfsLU0Guid
+	gEfiUfsLU1Guid
+	gEfiUfsLU2Guid
+	gEfiUfsLU3Guid
+	gEfiUfsLU4Guid
+	gEfiUfsLU5Guid
+	gEfiUfsLU6Guid
+	gEfiUfsLU7Guid
+
+[Protocols]
+	gEfiSimpleTextInputExProtocolGuid
+	gEfiBlockIoProtocolGuid
+	gEfiEraseBlockProtocolGuid
+	gEfiLoadedImageProtocolGuid
+	gEfiDevicePathToTextProtocolGuid
+	gEfiDevicePathProtocolGuid
+	gEfiDevicePathFromTextProtocolGuid
+	gEfiSimpleFileSystemProtocolGuid
+	gEfiLoadFileProtocolGuid
+	gEfiDiskIoProtocolGuid
+	gEfiUsbIoProtocolGuid
+	gEfiPciIoProtocolGuid
+	gEfiUsbfnIoProtocolGuid
+	gEfiPlatformInfoProtocolGuid
+	gEfiChipInfoProtocolGuid
+	gQcomPmicVersionProtocolGuid
+	gEfiMemCardInfoProtocolGuid
+	gEfiPrint2ProtocolGuid
+	gEfiPartitionRecordGuid
+	gEfiResetReasonProtocolGuid
+	gQcomRngProtocolGuid
+	gQcomDisplayUtilsProtocolGuid
+
+[FixedPcd]
+	gQcomTokenSpaceGuid.EnableMdtpSupport
+
+[Depex]
+	TRUE
