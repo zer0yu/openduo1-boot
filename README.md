@@ -1,5 +1,7 @@
 # OpenDuo1 Boot
 
+**English** · [简体中文](README.zh-CN.md)
+
 Boot-management and UEFI integration for the **Microsoft Surface Duo 1**
 (Epsilon / SM8150).
 
